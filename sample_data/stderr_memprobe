@@ -1,0 +1,648 @@
+memprobe 2026-01-05T00:00:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:00:00Z meminfo MemAvailable: 2500000
+memprobe 2026-01-05T00:00:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:00:00Z meminfo SwapFree: 10285756
+memprobe 2026-01-05T00:00:00Z vmstat pswpin 0
+memprobe 2026-01-05T00:00:00Z vmstat pswpout 0
+memprobe 2026-01-05T00:00:00Z proc 1234 7400000 0 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:00:00Z proc 987 1300000 0 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:00:00Z proc 4321 1900000 0 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:05:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:05:00Z meminfo MemAvailable: 2470000
+memprobe 2026-01-05T00:05:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:05:00Z meminfo SwapFree: 10225756
+memprobe 2026-01-05T00:05:00Z vmstat pswpin 2100
+memprobe 2026-01-05T00:05:00Z vmstat pswpout 5300
+memprobe 2026-01-05T00:05:00Z proc 1234 7360000 0 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:05:00Z proc 987 1302000 9000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:05:00Z proc 4321 1960000 5000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:10:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:10:00Z meminfo MemAvailable: 2440000
+memprobe 2026-01-05T00:10:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:10:00Z meminfo SwapFree: 10165756
+memprobe 2026-01-05T00:10:00Z vmstat pswpin 4200
+memprobe 2026-01-05T00:10:00Z vmstat pswpout 10600
+memprobe 2026-01-05T00:10:00Z proc 1234 7320000 0 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:10:00Z proc 987 1304000 18000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:10:00Z proc 4321 2020000 10000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:15:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:15:00Z meminfo MemAvailable: 2410000
+memprobe 2026-01-05T00:15:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:15:00Z meminfo SwapFree: 10105756
+memprobe 2026-01-05T00:15:00Z vmstat pswpin 6300
+memprobe 2026-01-05T00:15:00Z vmstat pswpout 15900
+memprobe 2026-01-05T00:15:00Z proc 1234 7280000 0 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:15:00Z proc 987 1306000 27000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:15:00Z proc 4321 2080000 15000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:20:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:20:00Z meminfo MemAvailable: 2380000
+memprobe 2026-01-05T00:20:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:20:00Z meminfo SwapFree: 10045756
+memprobe 2026-01-05T00:20:00Z vmstat pswpin 8400
+memprobe 2026-01-05T00:20:00Z vmstat pswpout 21200
+memprobe 2026-01-05T00:20:00Z proc 1234 7240000 0 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:20:00Z proc 987 1308000 36000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:20:00Z proc 4321 2140000 20000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:25:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:25:00Z meminfo MemAvailable: 2350000
+memprobe 2026-01-05T00:25:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:25:00Z meminfo SwapFree: 9985756
+memprobe 2026-01-05T00:25:00Z vmstat pswpin 10500
+memprobe 2026-01-05T00:25:00Z vmstat pswpout 26500
+memprobe 2026-01-05T00:25:00Z proc 1234 7200000 0 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:25:00Z proc 987 1310000 45000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:25:00Z proc 4321 2200000 25000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:30:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:30:00Z meminfo MemAvailable: 2320000
+memprobe 2026-01-05T00:30:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:30:00Z meminfo SwapFree: 9925756
+memprobe 2026-01-05T00:30:00Z vmstat pswpin 12600
+memprobe 2026-01-05T00:30:00Z vmstat pswpout 31800
+memprobe 2026-01-05T00:30:00Z proc 1234 7160000 1790000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:30:00Z proc 987 1312000 54000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:30:00Z proc 4321 2260000 30000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:35:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:35:00Z meminfo MemAvailable: 2290000
+memprobe 2026-01-05T00:35:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:35:00Z meminfo SwapFree: 9865756
+memprobe 2026-01-05T00:35:00Z vmstat pswpin 14700
+memprobe 2026-01-05T00:35:00Z vmstat pswpout 37100
+memprobe 2026-01-05T00:35:00Z proc 1234 7120000 1830000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:35:00Z proc 987 1314000 63000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:35:00Z proc 4321 2320000 35000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:40:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:40:00Z meminfo MemAvailable: 2260000
+memprobe 2026-01-05T00:40:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:40:00Z meminfo SwapFree: 9805756
+memprobe 2026-01-05T00:40:00Z vmstat pswpin 16800
+memprobe 2026-01-05T00:40:00Z vmstat pswpout 42400
+memprobe 2026-01-05T00:40:00Z proc 1234 7080000 1870000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:40:00Z proc 987 1316000 72000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:40:00Z proc 4321 2380000 40000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:45:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:45:00Z meminfo MemAvailable: 2230000
+memprobe 2026-01-05T00:45:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:45:00Z meminfo SwapFree: 9745756
+memprobe 2026-01-05T00:45:00Z vmstat pswpin 18900
+memprobe 2026-01-05T00:45:00Z vmstat pswpout 47700
+memprobe 2026-01-05T00:45:00Z proc 1234 7040000 1910000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:45:00Z proc 987 1318000 81000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:45:00Z proc 4321 2440000 45000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:50:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:50:00Z meminfo MemAvailable: 2200000
+memprobe 2026-01-05T00:50:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:50:00Z meminfo SwapFree: 9685756
+memprobe 2026-01-05T00:50:00Z vmstat pswpin 21000
+memprobe 2026-01-05T00:50:00Z vmstat pswpout 53000
+memprobe 2026-01-05T00:50:00Z proc 1234 7000000 1950000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:50:00Z proc 987 1320000 90000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:50:00Z proc 4321 2500000 50000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T00:55:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T00:55:00Z meminfo MemAvailable: 2170000
+memprobe 2026-01-05T00:55:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T00:55:00Z meminfo SwapFree: 9625756
+memprobe 2026-01-05T00:55:00Z vmstat pswpin 23100
+memprobe 2026-01-05T00:55:00Z vmstat pswpout 58300
+memprobe 2026-01-05T00:55:00Z proc 1234 6960000 1990000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T00:55:00Z proc 987 1322000 99000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T00:55:00Z proc 4321 2560000 55000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:00:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:00:00Z meminfo MemAvailable: 2140000
+memprobe 2026-01-05T01:00:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:00:00Z meminfo SwapFree: 9565756
+memprobe 2026-01-05T01:00:00Z vmstat pswpin 25200
+memprobe 2026-01-05T01:00:00Z vmstat pswpout 63600
+memprobe 2026-01-05T01:00:00Z proc 1234 6920000 2030000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:00:00Z proc 987 1324000 108000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:00:00Z proc 4321 1900000 60000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:05:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:05:00Z meminfo MemAvailable: 2110000
+memprobe 2026-01-05T01:05:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:05:00Z meminfo SwapFree: 9505756
+memprobe 2026-01-05T01:05:00Z vmstat pswpin 27300
+memprobe 2026-01-05T01:05:00Z vmstat pswpout 68900
+memprobe 2026-01-05T01:05:00Z proc 1234 6880000 2070000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:05:00Z proc 987 1326000 117000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:05:00Z proc 4321 1960000 65000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:10:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:10:00Z meminfo MemAvailable: 2080000
+memprobe 2026-01-05T01:10:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:10:00Z meminfo SwapFree: 9445756
+memprobe 2026-01-05T01:10:00Z vmstat pswpin 29400
+memprobe 2026-01-05T01:10:00Z vmstat pswpout 74200
+memprobe 2026-01-05T01:10:00Z proc 1234 6840000 2110000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:10:00Z proc 987 1328000 126000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:10:00Z proc 4321 2020000 70000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:15:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:15:00Z meminfo MemAvailable: 2050000
+memprobe 2026-01-05T01:15:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:15:00Z meminfo SwapFree: 9385756
+memprobe 2026-01-05T01:15:00Z vmstat pswpin 31500
+memprobe 2026-01-05T01:15:00Z vmstat pswpout 79500
+memprobe 2026-01-05T01:15:00Z proc 1234 6800000 2150000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:15:00Z proc 987 1330000 135000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:15:00Z proc 4321 2080000 75000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:20:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:20:00Z meminfo MemAvailable: 2020000
+memprobe 2026-01-05T01:20:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:20:00Z meminfo SwapFree: 9325756
+memprobe 2026-01-05T01:20:00Z vmstat pswpin 33600
+memprobe 2026-01-05T01:20:00Z vmstat pswpout 84800
+memprobe 2026-01-05T01:20:00Z proc 1234 6760000 2190000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:20:00Z proc 987 1332000 144000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:20:00Z proc 4321 2140000 80000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:25:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:25:00Z meminfo MemAvailable: 1990000
+memprobe 2026-01-05T01:25:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:25:00Z meminfo SwapFree: 9265756
+memprobe 2026-01-05T01:25:00Z vmstat pswpin 35700
+memprobe 2026-01-05T01:25:00Z vmstat pswpout 90100
+memprobe 2026-01-05T01:25:00Z proc 1234 6720000 2230000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:25:00Z proc 987 1334000 153000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:25:00Z proc 4321 2200000 85000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:30:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:30:00Z meminfo MemAvailable: 1960000
+memprobe 2026-01-05T01:30:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:30:00Z meminfo SwapFree: 9205756
+memprobe 2026-01-05T01:30:00Z vmstat pswpin 37800
+memprobe 2026-01-05T01:30:00Z vmstat pswpout 95400
+memprobe 2026-01-05T01:30:00Z proc 1234 6680000 2270000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:30:00Z proc 987 1336000 162000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:30:00Z proc 4321 2260000 90000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:35:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:35:00Z meminfo MemAvailable: 1930000
+memprobe 2026-01-05T01:35:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:35:00Z meminfo SwapFree: 9145756
+memprobe 2026-01-05T01:35:00Z vmstat pswpin 39900
+memprobe 2026-01-05T01:35:00Z vmstat pswpout 100700
+memprobe 2026-01-05T01:35:00Z proc 1234 6640000 2310000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:35:00Z proc 987 1338000 171000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:35:00Z proc 4321 2320000 95000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:40:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:40:00Z meminfo MemAvailable: 1900000
+memprobe 2026-01-05T01:40:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:40:00Z meminfo SwapFree: 9085756
+memprobe 2026-01-05T01:40:00Z vmstat pswpin 42000
+memprobe 2026-01-05T01:40:00Z vmstat pswpout 106000
+memprobe 2026-01-05T01:40:00Z proc 1234 6600000 2350000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:40:00Z proc 987 1340000 180000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:40:00Z proc 4321 2380000 100000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:45:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:45:00Z meminfo MemAvailable: 1870000
+memprobe 2026-01-05T01:45:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:45:00Z meminfo SwapFree: 9025756
+memprobe 2026-01-05T01:45:00Z vmstat pswpin 44100
+memprobe 2026-01-05T01:45:00Z vmstat pswpout 111300
+memprobe 2026-01-05T01:45:00Z proc 1234 6560000 2390000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:45:00Z proc 987 1342000 189000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:45:00Z proc 4321 2440000 105000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:50:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:50:00Z meminfo MemAvailable: 1840000
+memprobe 2026-01-05T01:50:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:50:00Z meminfo SwapFree: 8965756
+memprobe 2026-01-05T01:50:00Z vmstat pswpin 46200
+memprobe 2026-01-05T01:50:00Z vmstat pswpout 116600
+memprobe 2026-01-05T01:50:00Z proc 1234 6520000 2430000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:50:00Z proc 987 1344000 198000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:50:00Z proc 4321 2500000 110000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T01:55:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T01:55:00Z meminfo MemAvailable: 1810000
+memprobe 2026-01-05T01:55:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T01:55:00Z meminfo SwapFree: 8905756
+memprobe 2026-01-05T01:55:00Z vmstat pswpin 48300
+memprobe 2026-01-05T01:55:00Z vmstat pswpout 121900
+memprobe 2026-01-05T01:55:00Z proc 1234 6480000 2470000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T01:55:00Z proc 987 1346000 207000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T01:55:00Z proc 4321 2560000 115000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:00:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:00:00Z meminfo MemAvailable: 1780000
+memprobe 2026-01-05T02:00:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:00:00Z meminfo SwapFree: 8845756
+memprobe 2026-01-05T02:00:00Z vmstat pswpin 50400
+memprobe 2026-01-05T02:00:00Z vmstat pswpout 127200
+memprobe 2026-01-05T02:00:00Z proc 1234 6440000 2510000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:00:00Z proc 987 1348000 216000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:00:00Z proc 4321 1900000 120000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:05:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:05:00Z meminfo MemAvailable: 1750000
+memprobe 2026-01-05T02:05:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:05:00Z meminfo SwapFree: 8785756
+memprobe 2026-01-05T02:05:00Z vmstat pswpin 52500
+memprobe 2026-01-05T02:05:00Z vmstat pswpout 132500
+memprobe 2026-01-05T02:05:00Z proc 1234 6400000 2550000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:05:00Z proc 987 1350000 225000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:05:00Z proc 4321 1960000 125000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:10:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:10:00Z meminfo MemAvailable: 1720000
+memprobe 2026-01-05T02:10:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:10:00Z meminfo SwapFree: 8725756
+memprobe 2026-01-05T02:10:00Z vmstat pswpin 54600
+memprobe 2026-01-05T02:10:00Z vmstat pswpout 137800
+memprobe 2026-01-05T02:10:00Z proc 1234 6360000 2590000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:10:00Z proc 987 1352000 234000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:10:00Z proc 4321 2020000 130000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:15:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:15:00Z meminfo MemAvailable: 1690000
+memprobe 2026-01-05T02:15:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:15:00Z meminfo SwapFree: 8665756
+memprobe 2026-01-05T02:15:00Z vmstat pswpin 56700
+memprobe 2026-01-05T02:15:00Z vmstat pswpout 143100
+memprobe 2026-01-05T02:15:00Z proc 1234 6320000 2630000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:15:00Z proc 987 1354000 243000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:15:00Z proc 4321 2080000 135000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:20:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:20:00Z meminfo MemAvailable: 1660000
+memprobe 2026-01-05T02:20:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:20:00Z meminfo SwapFree: 8605756
+memprobe 2026-01-05T02:20:00Z vmstat pswpin 58800
+memprobe 2026-01-05T02:20:00Z vmstat pswpout 148400
+memprobe 2026-01-05T02:20:00Z proc 1234 6280000 2670000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:20:00Z proc 987 1356000 252000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:20:00Z proc 4321 2140000 140000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:25:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:25:00Z meminfo MemAvailable: 1630000
+memprobe 2026-01-05T02:25:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:25:00Z meminfo SwapFree: 8545756
+memprobe 2026-01-05T02:25:00Z vmstat pswpin 60900
+memprobe 2026-01-05T02:25:00Z vmstat pswpout 153700
+memprobe 2026-01-05T02:25:00Z proc 1234 6240000 2710000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:25:00Z proc 987 1358000 261000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:25:00Z proc 4321 2200000 145000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:30:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:30:00Z meminfo MemAvailable: 1600000
+memprobe 2026-01-05T02:30:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:30:00Z meminfo SwapFree: 8485756
+memprobe 2026-01-05T02:30:00Z vmstat pswpin 63000
+memprobe 2026-01-05T02:30:00Z vmstat pswpout 159000
+memprobe 2026-01-05T02:30:00Z proc 1234 6200000 2750000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:30:00Z proc 987 1360000 270000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:30:00Z proc 4321 2260000 150000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:35:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:35:00Z meminfo MemAvailable: 1570000
+memprobe 2026-01-05T02:35:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:35:00Z meminfo SwapFree: 8425756
+memprobe 2026-01-05T02:35:00Z vmstat pswpin 65100
+memprobe 2026-01-05T02:35:00Z vmstat pswpout 164300
+memprobe 2026-01-05T02:35:00Z proc 1234 6160000 2790000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:35:00Z proc 987 1362000 279000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:35:00Z proc 4321 2320000 155000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:40:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:40:00Z meminfo MemAvailable: 1540000
+memprobe 2026-01-05T02:40:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:40:00Z meminfo SwapFree: 8365756
+memprobe 2026-01-05T02:40:00Z vmstat pswpin 67200
+memprobe 2026-01-05T02:40:00Z vmstat pswpout 169600
+memprobe 2026-01-05T02:40:00Z proc 1234 6120000 2830000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:40:00Z proc 987 1364000 288000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:40:00Z proc 4321 2380000 160000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:45:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:45:00Z meminfo MemAvailable: 1510000
+memprobe 2026-01-05T02:45:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:45:00Z meminfo SwapFree: 8305756
+memprobe 2026-01-05T02:45:00Z vmstat pswpin 69300
+memprobe 2026-01-05T02:45:00Z vmstat pswpout 174900
+memprobe 2026-01-05T02:45:00Z proc 1234 6080000 2870000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:45:00Z proc 987 1366000 297000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:45:00Z proc 4321 2440000 165000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:50:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:50:00Z meminfo MemAvailable: 1480000
+memprobe 2026-01-05T02:50:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:50:00Z meminfo SwapFree: 8245756
+memprobe 2026-01-05T02:50:00Z vmstat pswpin 71400
+memprobe 2026-01-05T02:50:00Z vmstat pswpout 180200
+memprobe 2026-01-05T02:50:00Z proc 1234 6040000 2910000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:50:00Z proc 987 1368000 306000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:50:00Z proc 4321 2500000 170000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T02:55:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T02:55:00Z meminfo MemAvailable: 1450000
+memprobe 2026-01-05T02:55:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T02:55:00Z meminfo SwapFree: 8185756
+memprobe 2026-01-05T02:55:00Z vmstat pswpin 73500
+memprobe 2026-01-05T02:55:00Z vmstat pswpout 185500
+memprobe 2026-01-05T02:55:00Z proc 1234 6000000 2950000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T02:55:00Z proc 987 1370000 315000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T02:55:00Z proc 4321 2560000 175000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:00:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:00:00Z meminfo MemAvailable: 1420000
+memprobe 2026-01-05T03:00:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:00:00Z meminfo SwapFree: 8125756
+memprobe 2026-01-05T03:00:00Z vmstat pswpin 75600
+memprobe 2026-01-05T03:00:00Z vmstat pswpout 190800
+memprobe 2026-01-05T03:00:00Z proc 1234 5960000 2990000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:00:00Z proc 987 1372000 324000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:00:00Z proc 4321 1900000 180000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:05:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:05:00Z meminfo MemAvailable: 1390000
+memprobe 2026-01-05T03:05:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:05:00Z meminfo SwapFree: 8065756
+memprobe 2026-01-05T03:05:00Z vmstat pswpin 77700
+memprobe 2026-01-05T03:05:00Z vmstat pswpout 196100
+memprobe 2026-01-05T03:05:00Z proc 1234 5920000 3030000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:05:00Z proc 987 1374000 333000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:05:00Z proc 4321 1960000 185000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:10:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:10:00Z meminfo MemAvailable: 1360000
+memprobe 2026-01-05T03:10:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:10:00Z meminfo SwapFree: 8005756
+memprobe 2026-01-05T03:10:00Z vmstat pswpin 79800
+memprobe 2026-01-05T03:10:00Z vmstat pswpout 201400
+memprobe 2026-01-05T03:10:00Z proc 1234 5880000 3070000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:10:00Z proc 987 1376000 342000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:10:00Z proc 4321 2020000 190000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:15:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:15:00Z meminfo MemAvailable: 1330000
+memprobe 2026-01-05T03:15:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:15:00Z meminfo SwapFree: 7945756
+memprobe 2026-01-05T03:15:00Z vmstat pswpin 81900
+memprobe 2026-01-05T03:15:00Z vmstat pswpout 206700
+memprobe 2026-01-05T03:15:00Z proc 1234 5840000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:15:00Z proc 987 1378000 351000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:15:00Z proc 4321 2080000 195000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:20:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:20:00Z meminfo MemAvailable: 1300000
+memprobe 2026-01-05T03:20:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:20:00Z meminfo SwapFree: 7885756
+memprobe 2026-01-05T03:20:00Z vmstat pswpin 84000
+memprobe 2026-01-05T03:20:00Z vmstat pswpout 212000
+memprobe 2026-01-05T03:20:00Z proc 1234 5800000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:20:00Z proc 987 1380000 360000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:20:00Z proc 4321 2140000 200000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:25:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:25:00Z meminfo MemAvailable: 1270000
+memprobe 2026-01-05T03:25:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:25:00Z meminfo SwapFree: 7825756
+memprobe 2026-01-05T03:25:00Z vmstat pswpin 86100
+memprobe 2026-01-05T03:25:00Z vmstat pswpout 217300
+memprobe 2026-01-05T03:25:00Z proc 1234 5760000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:25:00Z proc 987 1382000 369000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:25:00Z proc 4321 2200000 205000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:30:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:30:00Z meminfo MemAvailable: 1240000
+memprobe 2026-01-05T03:30:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:30:00Z meminfo SwapFree: 7765756
+memprobe 2026-01-05T03:30:00Z vmstat pswpin 88200
+memprobe 2026-01-05T03:30:00Z vmstat pswpout 222600
+memprobe 2026-01-05T03:30:00Z proc 1234 5720000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:30:00Z proc 987 1384000 378000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:30:00Z proc 4321 2260000 210000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:35:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:35:00Z meminfo MemAvailable: 1210000
+memprobe 2026-01-05T03:35:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:35:00Z meminfo SwapFree: 7705756
+memprobe 2026-01-05T03:35:00Z vmstat pswpin 90300
+memprobe 2026-01-05T03:35:00Z vmstat pswpout 227900
+memprobe 2026-01-05T03:35:00Z proc 1234 5680000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:35:00Z proc 987 1386000 387000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:35:00Z proc 4321 2320000 215000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:40:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:40:00Z meminfo MemAvailable: 1180000
+memprobe 2026-01-05T03:40:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:40:00Z meminfo SwapFree: 7645756
+memprobe 2026-01-05T03:40:00Z vmstat pswpin 92400
+memprobe 2026-01-05T03:40:00Z vmstat pswpout 233200
+memprobe 2026-01-05T03:40:00Z proc 1234 5640000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:40:00Z proc 987 1388000 396000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:40:00Z proc 4321 2380000 220000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:45:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:45:00Z meminfo MemAvailable: 1150000
+memprobe 2026-01-05T03:45:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:45:00Z meminfo SwapFree: 7585756
+memprobe 2026-01-05T03:45:00Z vmstat pswpin 94500
+memprobe 2026-01-05T03:45:00Z vmstat pswpout 238500
+memprobe 2026-01-05T03:45:00Z proc 1234 5600000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:45:00Z proc 987 1390000 405000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:45:00Z proc 4321 2440000 225000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:50:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:50:00Z meminfo MemAvailable: 1120000
+memprobe 2026-01-05T03:50:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:50:00Z meminfo SwapFree: 7525756
+memprobe 2026-01-05T03:50:00Z vmstat pswpin 96600
+memprobe 2026-01-05T03:50:00Z vmstat pswpout 243800
+memprobe 2026-01-05T03:50:00Z proc 1234 5560000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:50:00Z proc 987 1392000 414000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:50:00Z proc 4321 2500000 230000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T03:55:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T03:55:00Z meminfo MemAvailable: 1090000
+memprobe 2026-01-05T03:55:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T03:55:00Z meminfo SwapFree: 7465756
+memprobe 2026-01-05T03:55:00Z vmstat pswpin 98700
+memprobe 2026-01-05T03:55:00Z vmstat pswpout 249100
+memprobe 2026-01-05T03:55:00Z proc 1234 5520000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T03:55:00Z proc 987 1394000 423000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T03:55:00Z proc 4321 2560000 235000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:00:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:00:00Z meminfo MemAvailable: 1060000
+memprobe 2026-01-05T04:00:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:00:00Z meminfo SwapFree: 7405756
+memprobe 2026-01-05T04:00:00Z vmstat pswpin 100800
+memprobe 2026-01-05T04:00:00Z vmstat pswpout 254400
+memprobe 2026-01-05T04:00:00Z proc 1234 5480000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:00:00Z proc 987 1396000 432000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:00:00Z proc 4321 1900000 240000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:05:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:05:00Z meminfo MemAvailable: 1030000
+memprobe 2026-01-05T04:05:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:05:00Z meminfo SwapFree: 7345756
+memprobe 2026-01-05T04:05:00Z vmstat pswpin 102900
+memprobe 2026-01-05T04:05:00Z vmstat pswpout 259700
+memprobe 2026-01-05T04:05:00Z proc 1234 5440000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:05:00Z proc 987 1398000 441000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:05:00Z proc 4321 1960000 245000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:10:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:10:00Z meminfo MemAvailable: 1000000
+memprobe 2026-01-05T04:10:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:10:00Z meminfo SwapFree: 7285756
+memprobe 2026-01-05T04:10:00Z vmstat pswpin 105000
+memprobe 2026-01-05T04:10:00Z vmstat pswpout 265000
+memprobe 2026-01-05T04:10:00Z proc 1234 5400000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:10:00Z proc 987 1400000 450000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:10:00Z proc 4321 2020000 250000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:15:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:15:00Z meminfo MemAvailable: 970000
+memprobe 2026-01-05T04:15:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:15:00Z meminfo SwapFree: 7225756
+memprobe 2026-01-05T04:15:00Z vmstat pswpin 107100
+memprobe 2026-01-05T04:15:00Z vmstat pswpout 270300
+memprobe 2026-01-05T04:15:00Z proc 1234 5360000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:15:00Z proc 987 1402000 459000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:15:00Z proc 4321 2080000 255000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:20:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:20:00Z meminfo MemAvailable: 940000
+memprobe 2026-01-05T04:20:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:20:00Z meminfo SwapFree: 7165756
+memprobe 2026-01-05T04:20:00Z vmstat pswpin 109200
+memprobe 2026-01-05T04:20:00Z vmstat pswpout 275600
+memprobe 2026-01-05T04:20:00Z proc 1234 5320000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:20:00Z proc 987 1404000 468000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:20:00Z proc 4321 2140000 260000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:25:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:25:00Z meminfo MemAvailable: 910000
+memprobe 2026-01-05T04:25:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:25:00Z meminfo SwapFree: 7105756
+memprobe 2026-01-05T04:25:00Z vmstat pswpin 111300
+memprobe 2026-01-05T04:25:00Z vmstat pswpout 280900
+memprobe 2026-01-05T04:25:00Z proc 1234 5280000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:25:00Z proc 987 1406000 477000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:25:00Z proc 4321 2200000 265000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:30:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:30:00Z meminfo MemAvailable: 880000
+memprobe 2026-01-05T04:30:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:30:00Z meminfo SwapFree: 7045756
+memprobe 2026-01-05T04:30:00Z vmstat pswpin 113400
+memprobe 2026-01-05T04:30:00Z vmstat pswpout 286200
+memprobe 2026-01-05T04:30:00Z proc 1234 5240000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:30:00Z proc 987 1408000 486000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:30:00Z proc 4321 2260000 270000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:35:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:35:00Z meminfo MemAvailable: 850000
+memprobe 2026-01-05T04:35:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:35:00Z meminfo SwapFree: 6985756
+memprobe 2026-01-05T04:35:00Z vmstat pswpin 115500
+memprobe 2026-01-05T04:35:00Z vmstat pswpout 291500
+memprobe 2026-01-05T04:35:00Z proc 1234 5200000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:35:00Z proc 987 1410000 495000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:35:00Z proc 4321 2320000 275000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:40:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:40:00Z meminfo MemAvailable: 820000
+memprobe 2026-01-05T04:40:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:40:00Z meminfo SwapFree: 6925756
+memprobe 2026-01-05T04:40:00Z vmstat pswpin 117600
+memprobe 2026-01-05T04:40:00Z vmstat pswpout 296800
+memprobe 2026-01-05T04:40:00Z proc 1234 5160000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:40:00Z proc 987 1412000 504000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:40:00Z proc 4321 2380000 280000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:45:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:45:00Z meminfo MemAvailable: 790000
+memprobe 2026-01-05T04:45:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:45:00Z meminfo SwapFree: 6865756
+memprobe 2026-01-05T04:45:00Z vmstat pswpin 119700
+memprobe 2026-01-05T04:45:00Z vmstat pswpout 302100
+memprobe 2026-01-05T04:45:00Z proc 1234 5120000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:45:00Z proc 987 1414000 513000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:45:00Z proc 4321 2440000 285000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:50:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:50:00Z meminfo MemAvailable: 760000
+memprobe 2026-01-05T04:50:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:50:00Z meminfo SwapFree: 6805756
+memprobe 2026-01-05T04:50:00Z vmstat pswpin 121800
+memprobe 2026-01-05T04:50:00Z vmstat pswpout 307400
+memprobe 2026-01-05T04:50:00Z proc 1234 5080000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:50:00Z proc 987 1416000 522000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:50:00Z proc 4321 2500000 290000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T04:55:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T04:55:00Z meminfo MemAvailable: 730000
+memprobe 2026-01-05T04:55:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T04:55:00Z meminfo SwapFree: 6745756
+memprobe 2026-01-05T04:55:00Z vmstat pswpin 123900
+memprobe 2026-01-05T04:55:00Z vmstat pswpout 312700
+memprobe 2026-01-05T04:55:00Z proc 1234 5040000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T04:55:00Z proc 987 1418000 531000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T04:55:00Z proc 4321 2560000 295000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:00:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:00:00Z meminfo MemAvailable: 700000
+memprobe 2026-01-05T05:00:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:00:00Z meminfo SwapFree: 6685756
+memprobe 2026-01-05T05:00:00Z vmstat pswpin 126000
+memprobe 2026-01-05T05:00:00Z vmstat pswpout 318000
+memprobe 2026-01-05T05:00:00Z proc 1234 5000000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:00:00Z proc 987 1420000 540000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:00:00Z proc 4321 1900000 300000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:05:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:05:00Z meminfo MemAvailable: 670000
+memprobe 2026-01-05T05:05:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:05:00Z meminfo SwapFree: 6625756
+memprobe 2026-01-05T05:05:00Z vmstat pswpin 128100
+memprobe 2026-01-05T05:05:00Z vmstat pswpout 323300
+memprobe 2026-01-05T05:05:00Z proc 1234 4960000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:05:00Z proc 987 1422000 549000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:05:00Z proc 4321 1960000 305000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:10:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:10:00Z meminfo MemAvailable: 640000
+memprobe 2026-01-05T05:10:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:10:00Z meminfo SwapFree: 6565756
+memprobe 2026-01-05T05:10:00Z vmstat pswpin 130200
+memprobe 2026-01-05T05:10:00Z vmstat pswpout 328600
+memprobe 2026-01-05T05:10:00Z proc 1234 4920000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:10:00Z proc 987 1424000 558000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:10:00Z proc 4321 2020000 310000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:15:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:15:00Z meminfo MemAvailable: 610000
+memprobe 2026-01-05T05:15:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:15:00Z meminfo SwapFree: 6505756
+memprobe 2026-01-05T05:15:00Z vmstat pswpin 132300
+memprobe 2026-01-05T05:15:00Z vmstat pswpout 333900
+memprobe 2026-01-05T05:15:00Z proc 1234 4880000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:15:00Z proc 987 1426000 567000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:15:00Z proc 4321 2080000 315000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:20:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:20:00Z meminfo MemAvailable: 580000
+memprobe 2026-01-05T05:20:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:20:00Z meminfo SwapFree: 6445756
+memprobe 2026-01-05T05:20:00Z vmstat pswpin 134400
+memprobe 2026-01-05T05:20:00Z vmstat pswpout 339200
+memprobe 2026-01-05T05:20:00Z proc 1234 4840000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:20:00Z proc 987 1428000 576000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:20:00Z proc 4321 2140000 320000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:25:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:25:00Z meminfo MemAvailable: 550000
+memprobe 2026-01-05T05:25:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:25:00Z meminfo SwapFree: 6385756
+memprobe 2026-01-05T05:25:00Z vmstat pswpin 136500
+memprobe 2026-01-05T05:25:00Z vmstat pswpout 344500
+memprobe 2026-01-05T05:25:00Z proc 1234 4800000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:25:00Z proc 987 1430000 585000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:25:00Z proc 4321 2200000 325000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:30:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:30:00Z meminfo MemAvailable: 520000
+memprobe 2026-01-05T05:30:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:30:00Z meminfo SwapFree: 6325756
+memprobe 2026-01-05T05:30:00Z vmstat pswpin 138600
+memprobe 2026-01-05T05:30:00Z vmstat pswpout 349800
+memprobe 2026-01-05T05:30:00Z proc 1234 4760000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:30:00Z proc 987 1432000 594000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:30:00Z proc 4321 2260000 330000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:35:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:35:00Z meminfo MemAvailable: 490000
+memprobe 2026-01-05T05:35:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:35:00Z meminfo SwapFree: 6265756
+memprobe 2026-01-05T05:35:00Z vmstat pswpin 140700
+memprobe 2026-01-05T05:35:00Z vmstat pswpout 355100
+memprobe 2026-01-05T05:35:00Z proc 1234 4720000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:35:00Z proc 987 1434000 603000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:35:00Z proc 4321 2320000 335000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:40:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:40:00Z meminfo MemAvailable: 460000
+memprobe 2026-01-05T05:40:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:40:00Z meminfo SwapFree: 6205756
+memprobe 2026-01-05T05:40:00Z vmstat pswpin 142800
+memprobe 2026-01-05T05:40:00Z vmstat pswpout 360400
+memprobe 2026-01-05T05:40:00Z proc 1234 4680000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:40:00Z proc 987 1436000 612000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:40:00Z proc 4321 2380000 340000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:45:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:45:00Z meminfo MemAvailable: 430000
+memprobe 2026-01-05T05:45:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:45:00Z meminfo SwapFree: 6145756
+memprobe 2026-01-05T05:45:00Z vmstat pswpin 144900
+memprobe 2026-01-05T05:45:00Z vmstat pswpout 365700
+memprobe 2026-01-05T05:45:00Z proc 1234 4640000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:45:00Z proc 987 1438000 621000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:45:00Z proc 4321 2440000 345000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:50:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:50:00Z meminfo MemAvailable: 400000
+memprobe 2026-01-05T05:50:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:50:00Z meminfo SwapFree: 6085756
+memprobe 2026-01-05T05:50:00Z vmstat pswpin 147000
+memprobe 2026-01-05T05:50:00Z vmstat pswpout 371000
+memprobe 2026-01-05T05:50:00Z proc 1234 4600000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:50:00Z proc 987 1440000 630000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:50:00Z proc 4321 2500000 350000 /databricks/python/bin/python -m pyspark.daemon
+memprobe 2026-01-05T05:55:00Z meminfo MemTotal: 16374584
+memprobe 2026-01-05T05:55:00Z meminfo MemAvailable: 370000
+memprobe 2026-01-05T05:55:00Z meminfo SwapTotal: 10485756
+memprobe 2026-01-05T05:55:00Z meminfo SwapFree: 6025756
+memprobe 2026-01-05T05:55:00Z vmstat pswpin 149100
+memprobe 2026-01-05T05:55:00Z vmstat pswpout 376300
+memprobe 2026-01-05T05:55:00Z proc 1234 4560000 3100000 /usr/lib/jvm/java-17/bin/java -Xmx7680m ... com.databricks.backend.daemon.driver.DriverDaemon
+memprobe 2026-01-05T05:55:00Z proc 987 1442000 639000 /usr/lib/jvm/java-17/bin/java -Xmx1g ... com.databricks.backend.daemon.chauffeur.ChauffeurDaemon
+memprobe 2026-01-05T05:55:00Z proc 4321 2560000 355000 /databricks/python/bin/python -m pyspark.daemon

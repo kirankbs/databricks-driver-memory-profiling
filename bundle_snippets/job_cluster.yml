@@ -1,0 +1,49 @@
+# Single-node job cluster for a long-running stream, with everything the checks in README.md read.
+# Paste into a Databricks Asset Bundle job and adjust the paths. Each block is independent.
+resources:
+  jobs:
+    my_stream:
+      name: my-stream
+      job_clusters:
+        - job_cluster_key: driver
+          new_cluster:
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: "Standard_D4s_v3"
+            num_workers: 0
+
+            # Step 0: keep driver/ (stdout, stderr, log4j) and eventlog/ after the cluster is gone.
+            # The job's identity needs WRITE VOLUME here; if it hasn't, delivery fails silently and the
+            # error shows only in `databricks clusters get <id>` -> cluster_log_status.last_exception.
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/ops/logs/cluster_logs
+
+            # Memory probe lines in driver stderr; see init_scripts/memprobe.sh.
+            init_scripts:
+              - workspace:
+                  destination: ${workspace.file_path}/init_scripts/memprobe.sh
+
+            spark_conf:
+              spark.databricks.cluster.profile: "singleNode"
+              spark.master: "local[*, 4]"
+
+              # The fix: size the heap to ~3x the live set after full GC, not to the VM.
+              # Unset, the driver heap is 7.67 GiB of a 10.83 GiB container on this node.
+              spark.driver.memory: "5g"
+
+              # JVM vs Python vs other RSS on every task end, in the event log.
+              spark.executor.processTreeMetrics.enabled: "true"
+              spark.executor.metrics.pollingInterval: "30s"
+              spark.eventLog.logStageExecutorMetrics: "true"
+
+              # G1 instead of the runtime's ParallelGC. -XX:+UseG1GC alone conflicts with the
+              # -XX:+UseParallelGC Databricks adds after it, and the cluster does not start.
+              # spark.driver.extraJavaOptions: "-XX:-UseParallelGC -XX:+UseG1GC"
+
+            spark_env_vars:
+              # NMT for memprobe's hourly native-memory summary. It has some overhead; turn it off once you have answers.
+              JDK_JAVA_OPTIONS: "-XX:NativeMemoryTracking=summary"
+              # Live heap dumps to local disk: first after 1 h, so the pipeline is proven the same day,
+              # then daily. Each one stopped our driver for 15-27 s, longer than the GC log shows. Leave unset to turn off.
+              # MEMPROBE_HEAP_DUMP_AFTER_HOURS: "1"
+              # MEMPROBE_HEAP_DUMP_EVERY_HOURS: "24"
