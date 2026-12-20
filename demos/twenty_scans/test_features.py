@@ -1,4 +1,6 @@
 import datetime
+import os
+import sys
 
 import pytest
 from pyspark.sql import DataFrame, SparkSession
@@ -11,6 +13,8 @@ END = START + datetime.timedelta(minutes=15)
 
 @pytest.fixture(scope="module")
 def spark(tmp_path_factory):
+    # Python workers otherwise start whatever python3 is on PATH and fail the version check.
+    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     session = (
         SparkSession.builder.master("local[1]")
         .config("spark.sql.shuffle.partitions", "1")
