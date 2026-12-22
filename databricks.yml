@@ -1,0 +1,69 @@
+# Trial run: a small stream on a single-node job cluster with memprobe, log delivery and NMT on,
+# then a check task that says which parts of memprobe worked. See examples/trial_run/README.md.
+bundle:
+  name: driver-memory-profiling
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the log volume; new workspaces have one named after the workspace.
+  node_type:
+    default: Standard_D4ds_v5
+  load_minutes:
+    description: How long the stream runs. memprobe's hourly lines need at least 65.
+    default: "70"
+
+targets:
+  trial:
+    default: true
+    mode: development
+
+resources:
+  volumes:
+    cluster_logs:
+      catalog_name: ${var.catalog}
+      schema_name: default
+      name: cluster_logs
+      volume_type: MANAGED
+
+  jobs:
+    memprobe_trial:
+      name: memprobe-trial
+      job_clusters:
+        - job_cluster_key: driver
+          new_cluster:
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            custom_tags:
+              ResourceClass: SingleNode
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/${var.catalog}/default/cluster_logs
+            init_scripts:
+              - workspace:
+                  destination: ${workspace.file_path}/init_scripts/memprobe.sh
+            spark_conf:
+              spark.databricks.cluster.profile: "singleNode"
+              spark.master: "local[*, 4]"
+              spark.executor.processTreeMetrics.enabled: "true"
+              spark.executor.metrics.pollingInterval: "30s"
+              spark.eventLog.logStageExecutorMetrics: "true"
+            spark_env_vars:
+              JDK_JAVA_OPTIONS: "-XX:NativeMemoryTracking=summary"
+              MEMPROBE_INTERVAL_SECONDS: "60"
+              MEMPROBE_HISTOGRAM_EVERY_HOURS: "1"
+              MEMPROBE_HEAP_DUMP_AFTER_HOURS: "1"
+      tasks:
+        - task_key: load
+          job_cluster_key: driver
+          spark_python_task:
+            python_file: ${workspace.file_path}/examples/trial_run/load_stream.py
+            parameters: ["${var.load_minutes}"]
+        - task_key: check
+          depends_on:
+            - task_key: load
+          job_cluster_key: driver
+          spark_python_task:
+            python_file: ${workspace.file_path}/examples/trial_run/check_run.py
+            parameters: ["${workspace.file_path}", "/Volumes/${var.catalog}/default/cluster_logs"]
