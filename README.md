@@ -79,6 +79,19 @@ JAVA_HOME=/path/to/jdk17 .venv/bin/python -m pytest
 
 `demos/twenty_scans` builds per-window features the way our stream did: read a 15-minute window from a table, split it by event type, and join the parts. The test counts `FileSourceScanExec` nodes in the physical plan that gets written. Reusing the window DataFrame gives 11 scans of the same table; in production the same shape gave 20, and on Delta each one cached its own copy of the table state on the driver. Persisting the window once and unpersisting it after the write gives 0.
 
+### On Databricks Free Edition
+
+`examples/free_edition_scan_count.py` runs the same scan count on serverless, at no cost. Add the repo as a Git folder (Workspace → Create → Git folder), open the notebook and Run all. On Free Edition it prints:
+
+```
+window DataFrame reused across joins: 11 scans of workspace.scan_count_demo.device_events
+window staged once, features from it: 0 scans of workspace.scan_count_demo.device_events
+                                     (11 scans of the small staged table)
+same rows from both versions
+```
+
+Serverless has no `persist()`, so the fix there is to write the window to a small table once and build the features from that. Everything else in this repo needs classic compute: init scripts, heap size and log delivery can't be set on serverless. `examples/trial_run/` runs those on a real job cluster.
+
 ## Coming next
 
 v0.2: a job task that copies heap dumps from the driver's local disk to a volume (the init script can't write there), a pure-Python HPROF parser for when Eclipse MAT isn't an option, and a notebook template that puts all of the above on one page.
