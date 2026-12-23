@@ -34,8 +34,12 @@ sample() {
   awk '/^(pswpin|pswpout) / {print $1, $2}' /proc/vmstat | emit vmstat
   for p in /proc/[0-9]*; do
     m=$(awk '/^VmRSS:/ {r=$2} /^VmSwap:/ {s=$2} END {if (r + s > 51200) print r + 0, s + 0}' "$p/status" 2>/dev/null)
+    [[ -n "$m" ]] || continue
+    cmd=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null)
+    # The driver's java command line runs to thousands of characters with the main class at the end.
+    (( ${#cmd} > 240 )) && cmd="${cmd:0:120} ... ${cmd: -120}"
     # pid rss_kb swap_kb cmdline
-    [[ -n "$m" ]] && echo "${p#/proc/} $m $(tr '\0' ' ' < "$p/cmdline" 2>/dev/null | cut -c1-200)"
+    echo "${p#/proc/} $m $cmd"
   done | emit proc
 }
 
@@ -50,7 +54,10 @@ while true; do
       if (( n % nmt_every == nmt_every - 1 )); then
         "$jcmd" "$pid" VM.native_memory summary 2>&1 | grep -E '^(Total|-)' | head -40 | emit nmt
         # NMT reports Netty and NIO direct buffers together as "Other"; the driver's metrics servlet splits them.
-        curl -s --max-time 10 http://localhost:40001/metrics/json/ \
+        # The UI binds to localhost on some cluster types and only to the node address on others.
+        for host in localhost $(hostname -I 2>/dev/null | awk '{print $1}'); do
+          curl -sf --max-time 10 "http://$host:40001/metrics/json/" && break
+        done \
           | grep -oE '"[^"]*ExecutorMetrics\.(NettyDirectMemory|JvmDirectMemory|TotalOffHeapMemory)":\{"value":[0-9]+' \
           | sed -E 's/^"[^"]*\.([A-Za-z]+)":\{"value":/\1 /' | emit offheap
       fi

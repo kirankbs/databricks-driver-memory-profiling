@@ -8,6 +8,8 @@ import gzip
 import os
 import sys
 
+from pyspark.sql import SparkSession
+
 files_root, log_volume = sys.argv[1], sys.argv[2]
 sys.path.insert(0, files_root)
 from tools import gc_floor, memprobe_report  # noqa: E402
@@ -32,7 +34,8 @@ def has(kind, text=""):
     return any(f" {kind} " in line and text in line for line in stderr)
 
 
-cluster_id = os.environ.get("DB_CLUSTER_ID", "")
+# DB_CLUSTER_ID is set for init scripts only, not for tasks.
+cluster_id = SparkSession.builder.getOrCreate().conf.get("spark.databricks.clusterUsageTags.clusterId")
 dumps = glob.glob("/local_disk0/tmp/heap-*.hprof.gz")
 checks = [
     ("memprobe writes to driver stderr", bool(stderr)),

@@ -19,6 +19,8 @@ demos/twenty_scans/            a reused DataFrame that scans its table 11 times,
 sample_data/                   synthetic logs in the real formats, so the tools run without a workspace
 ```
 
+Tested on DBR 17.3 LTS: `examples/trial_run/run.sh` deploys a small stream with all of this switched on and checks each part on the cluster (9 of 9 passing on an Azure trial workspace, Standard_E2ds_v6). `tests/` and `demos/` run locally.
+
 ## The checks, in order
 
 **0. Make the logs outlive the cluster.** Everything below reads driver logs or the event log. On a job cluster they're gone when the cluster terminates, unless `cluster_log_conf` sends them somewhere (see `bundle_snippets/job_cluster.yml`). If the job's identity can't write there, delivery fails without failing the run. Check `cluster_log_status.last_exception` in `databricks clusters get <cluster-id>` after the first run.

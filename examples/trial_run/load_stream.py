@@ -1,11 +1,17 @@
-"""A small stream for the trial run: rate source, a pandas step per batch, runs for N minutes."""
+"""A small stream for the trial run: rate source, a pandas step per batch, runs for N minutes.
+
+Arguments: <minutes> <volume for the checkpoint>.
+"""
 
 import sys
+import uuid
 
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-minutes = int(sys.argv[1]) if len(sys.argv) > 1 else 70
+minutes = int(sys.argv[1])
+# A bare path resolves to the DBFS root, which new workspaces disable.
+checkpoint = f"{sys.argv[2]}/_checkpoints/{uuid.uuid4()}"
 spark = SparkSession.builder.getOrCreate()
 
 
@@ -22,7 +28,7 @@ query = (
     .load()
     .writeStream.foreachBatch(process)
     .trigger(processingTime="10 seconds")
-    .option("checkpointLocation", "/local_disk0/tmp/trial_run_checkpoint")
+    .option("checkpointLocation", checkpoint)
     .start()
 )
 query.awaitTermination(minutes * 60)

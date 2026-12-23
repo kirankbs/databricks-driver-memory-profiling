@@ -7,7 +7,7 @@ variables:
   catalog:
     description: Unity Catalog catalog for the log volume; new workspaces have one named after the workspace.
   node_type:
-    default: Standard_D4ds_v5
+    default: Standard_E2ds_v6
   load_minutes:
     description: How long the stream runs. memprobe's hourly lines need at least 65.
     default: "70"
@@ -59,7 +59,7 @@ resources:
           job_cluster_key: driver
           spark_python_task:
             python_file: ${workspace.file_path}/examples/trial_run/load_stream.py
-            parameters: ["${var.load_minutes}"]
+            parameters: ["${var.load_minutes}", "/Volumes/${var.catalog}/default/cluster_logs"]
         - task_key: check
           depends_on:
             - task_key: load
