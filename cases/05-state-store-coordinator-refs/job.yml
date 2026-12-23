@@ -1,0 +1,53 @@
+# Two single-node drivers, identical but for the stream's shuffle partitions (200, the default, and 8).
+resources:
+  jobs:
+    case05:
+      name: case05-state-store-coordinator-refs
+      job_clusters:
+        - job_cluster_key: p200
+          new_cluster: &driver
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            custom_tags:
+              ResourceClass: SingleNode
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/${var.catalog}/default/cluster_logs
+            init_scripts:
+              - workspace:
+                  destination: ${workspace.file_path}/init_scripts/memprobe.sh
+            spark_conf:
+              spark.databricks.cluster.profile: "singleNode"
+              spark.master: "local[*, 4]"
+            spark_env_vars:
+              JDK_JAVA_OPTIONS: "-XX:NativeMemoryTracking=summary"
+              MEMPROBE_INTERVAL_SECONDS: "60"
+              MEMPROBE_NMT_EVERY_MINUTES: "10"
+              MEMPROBE_HISTOGRAM_EVERY_MINUTES: "10"
+              MEMPROBE_HISTOGRAM_CLASSES: "NettyRpcEndpointRef|RpcEndpointAddress|RpcTimeout"
+        - job_cluster_key: p8
+          new_cluster: *driver
+      tasks:
+        - task_key: p200_stream
+          job_cluster_key: p200
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/05-state-store-coordinator-refs/reproduce/stream.py
+            parameters: ["${var.minutes}", "200", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: p200_summary
+          depends_on: [{task_key: p200_stream}]
+          job_cluster_key: p200
+          spark_python_task: &summary
+            python_file: ${workspace.file_path}/cases/summarize.py
+            parameters: ["${workspace.file_path}", "--classes", "NettyRpcEndpointRef", "RpcEndpointAddress",
+                         "--log", "Retrieved reference to StateStoreCoordinator"]
+        - task_key: p8_stream
+          job_cluster_key: p8
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/05-state-store-coordinator-refs/reproduce/stream.py
+            parameters: ["${var.minutes}", "8", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: p8_summary
+          depends_on: [{task_key: p8_stream}]
+          job_cluster_key: p8
+          spark_python_task: *summary

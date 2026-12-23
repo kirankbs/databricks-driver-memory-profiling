@@ -6,7 +6,9 @@
 #   every sample (MEMPROBE_INTERVAL_SECONDS, default 300):  /proc meminfo, swap-in/out counters,
 #                                                            RSS and swap of every process over 50 MB
 #   every MEMPROBE_NMT_EVERY_HOURS (default 1):             JVM native memory summary, Netty/NIO direct memory
-#   every MEMPROBE_HISTOGRAM_EVERY_HOURS (default 6):       top of the class histogram (forces a full GC)
+#   every MEMPROBE_HISTOGRAM_EVERY_HOURS (default 6):       top of the class histogram (forces a full GC), plus every
+#                                                            class matching MEMPROBE_HISTOGRAM_CLASSES (an ERE) at any rank
+#   MEMPROBE_{NMT,HISTOGRAM}_EVERY_MINUTES override the hourly schedules, for short leak runs.
 #   MEMPROBE_HEAP_DUMP_AFTER_HOURS, then every
 #   MEMPROBE_HEAP_DUMP_EVERY_HOURS (default 24):            live heap dump to MEMPROBE_HEAP_DUMP_DIR (off when unset)
 #
@@ -20,8 +22,9 @@ cat > /tmp/memprobe_loop.sh <<'EOF'
 out=/databricks/driver/logs/stderr
 interval=${MEMPROBE_INTERVAL_SECONDS:-300}
 per_hour=$((3600 / interval))
-nmt_every=$((${MEMPROBE_NMT_EVERY_HOURS:-1} * per_hour))
-histo_every=$((${MEMPROBE_HISTOGRAM_EVERY_HOURS:-6} * per_hour))
+nmt_every=$(( ${MEMPROBE_NMT_EVERY_MINUTES:-$(( ${MEMPROBE_NMT_EVERY_HOURS:-1} * 60 ))} * 60 / interval ))
+histo_every=$(( ${MEMPROBE_HISTOGRAM_EVERY_MINUTES:-$(( ${MEMPROBE_HISTOGRAM_EVERY_HOURS:-6} * 60 ))} * 60 / interval ))
+histo_classes=${MEMPROBE_HISTOGRAM_CLASSES:-}
 dump_dir=${MEMPROBE_HEAP_DUMP_DIR:-/local_disk0/tmp}
 next_dump=-1
 [[ -n "${MEMPROBE_HEAP_DUMP_AFTER_HOURS:-}" ]] && next_dump=$((MEMPROBE_HEAP_DUMP_AFTER_HOURS * per_hour))
@@ -62,7 +65,8 @@ while true; do
           | sed -E 's/^"[^"]*\.([A-Za-z]+)":\{"value":/\1 /' | emit offheap
       fi
       if (( n % histo_every == histo_every - 1 )); then
-        "$jcmd" "$pid" GC.class_histogram 2>&1 | head -60 | emit histogram
+        "$jcmd" "$pid" GC.class_histogram 2>&1 \
+          | awk -v rx="$histo_classes" 'NR <= 60 || (rx != "" && $4 ~ rx)' | emit histogram
       fi
       if (( next_dump >= 0 && n >= next_dump )); then
         next_dump=$((next_dump + ${MEMPROBE_HEAP_DUMP_EVERY_HOURS:-24} * per_hour))

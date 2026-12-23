@@ -1,0 +1,68 @@
+# Three single-node drivers: applyInPandas as shipped, applyInPandas with Arrow batch slicing off, mapInPandas.
+resources:
+  jobs:
+    case07:
+      name: case07-arrow-allocator-per-applyinpandas
+      job_clusters:
+        - job_cluster_key: apply
+          new_cluster: &driver
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            custom_tags:
+              ResourceClass: SingleNode
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/${var.catalog}/default/cluster_logs
+            init_scripts:
+              - workspace:
+                  destination: ${workspace.file_path}/init_scripts/memprobe.sh
+            spark_conf: &conf
+              spark.databricks.cluster.profile: "singleNode"
+              spark.master: "local[*, 4]"
+            spark_env_vars:
+              JDK_JAVA_OPTIONS: "-XX:NativeMemoryTracking=summary"
+              MEMPROBE_INTERVAL_SECONDS: "60"
+              MEMPROBE_NMT_EVERY_MINUTES: "10"
+              MEMPROBE_HISTOGRAM_EVERY_MINUTES: "10"
+              MEMPROBE_HISTOGRAM_CLASSES: "arrow\\.memory\\.(ChildAllocator|RootAllocator)|PoolChunk|PoolSubpage"
+        - job_cluster_key: apply_no_slicing
+          new_cluster:
+            <<: *driver
+            spark_conf:
+              <<: *conf
+              spark.databricks.execution.python.arrowBatchSize.slicing.enabled: "false"
+        - job_cluster_key: map
+          new_cluster: *driver
+      tasks:
+        - task_key: apply_stream
+          job_cluster_key: apply
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/07-arrow-allocator-per-applyinpandas/reproduce/stream.py
+            parameters: ["${var.minutes}", "applyInPandas", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: apply_summary
+          depends_on: [{task_key: apply_stream}]
+          job_cluster_key: apply
+          spark_python_task: &summary
+            python_file: ${workspace.file_path}/cases/summarize.py
+            parameters: ["${workspace.file_path}", "--classes", "arrow.memory.ChildAllocator", "PoolChunk",
+                         "--log", "GroupedArrowPythonRunner", "ArrowPythonRunner", "Times: total"]
+        - task_key: apply_no_slicing_stream
+          job_cluster_key: apply_no_slicing
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/07-arrow-allocator-per-applyinpandas/reproduce/stream.py
+            parameters: ["${var.minutes}", "applyInPandas", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: apply_no_slicing_summary
+          depends_on: [{task_key: apply_no_slicing_stream}]
+          job_cluster_key: apply_no_slicing
+          spark_python_task: *summary
+        - task_key: map_stream
+          job_cluster_key: map
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/07-arrow-allocator-per-applyinpandas/reproduce/stream.py
+            parameters: ["${var.minutes}", "mapInPandas", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: map_summary
+          depends_on: [{task_key: map_stream}]
+          job_cluster_key: map
+          spark_python_task: *summary

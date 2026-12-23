@@ -1,0 +1,56 @@
+# Two single-node drivers, same workload: the default heap (-Xmx from the VM size) and 5g.
+resources:
+  jobs:
+    case01:
+      name: case01-heap-bigger-than-container
+      job_clusters:
+        - job_cluster_key: default_heap
+          new_cluster: &driver
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            custom_tags:
+              ResourceClass: SingleNode
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/${var.catalog}/default/cluster_logs
+            init_scripts:
+              - workspace:
+                  destination: ${workspace.file_path}/init_scripts/memprobe.sh
+            spark_conf: &conf
+              spark.databricks.cluster.profile: "singleNode"
+              spark.master: "local[*, 4]"
+            spark_env_vars:
+              MEMPROBE_INTERVAL_SECONDS: "60"
+              # Class histograms force a full GC; they would mask the pauses this case is about.
+              MEMPROBE_HISTOGRAM_EVERY_HOURS: "1000"
+        - job_cluster_key: heap_5g
+          new_cluster:
+            <<: *driver
+            spark_conf:
+              <<: *conf
+              spark.driver.memory: "5g"
+      tasks:
+        - task_key: default_heap_stream
+          job_cluster_key: default_heap
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/01-heap-bigger-than-container/reproduce/stream.py
+            parameters: ["${var.case01_minutes}", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: default_heap_summary
+          depends_on: [{task_key: default_heap_stream}]
+          run_if: ALL_DONE
+          job_cluster_key: default_heap
+          spark_python_task: &summary
+            python_file: ${workspace.file_path}/cases/01-heap-bigger-than-container/summarize.py
+            parameters: ["${workspace.file_path}"]
+        - task_key: heap_5g_stream
+          job_cluster_key: heap_5g
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/01-heap-bigger-than-container/reproduce/stream.py
+            parameters: ["${var.case01_minutes}", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: heap_5g_summary
+          depends_on: [{task_key: heap_5g_stream}]
+          run_if: ALL_DONE
+          job_cluster_key: heap_5g
+          spark_python_task: *summary

@@ -3,12 +3,12 @@
 # MAGIC # How many times does this plan scan the table?
 # MAGIC
 # MAGIC Runs on Databricks Free Edition (serverless). Builds per-window features the way
-# MAGIC `demos/twenty_scans` does, then counts the scans of the events table in the physical plan:
+# MAGIC `twenty_scans.py` next to it does, then counts the scans of the events table in the physical plan:
 # MAGIC once when the window DataFrame is reused across joins, once more when the window is written
 # MAGIC to a small table first and the features are read from that.
 # MAGIC
 # MAGIC Serverless has no `persist()`, so the read-once fix here is a staged table instead of a cache.
-# MAGIC Clone the repo as a Git folder and run this notebook from `examples/`.
+# MAGIC Clone the repo as a Git folder and run this notebook where it is.
 
 # COMMAND ----------
 
@@ -19,8 +19,8 @@ import os
 import re
 import sys
 
-sys.path.append(os.path.abspath(".."))
-from demos.twenty_scans import features  # noqa: E402
+sys.path.append(os.path.abspath("."))
+import twenty_scans as features  # noqa: E402
 
 catalog = spark.sql("SELECT current_catalog()").first()[0]
 schema = f"{catalog}.scan_count_demo"

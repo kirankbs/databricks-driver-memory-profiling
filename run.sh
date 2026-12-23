@@ -1,13 +1,14 @@
 #!/bin/bash
-# Deploys the trial bundle to the workspace behind a CLI profile, starts the run and waits until
-# the driver is up, or says why it could not start.
-#   examples/trial_run/run.sh <cli-profile> [node-type] [minutes]
+# Deploys the bundle to the workspace behind a CLI profile, starts one job and waits until every
+# driver in it is up, or says why one could not start.
+#   ./run.sh <cli-profile> [job] [node-type]
+#   job: memprobe_trial (default), case05, case07, ...; see databricks.yml and cases/*/job.yml
 set -euo pipefail
 
-profile=${1:?usage: run.sh <cli-profile> [node-type] [minutes]}
-node_type=${2:-Standard_E2ds_v6}
-minutes=${3:-70}
-cd "$(dirname "$0")/../.."
+profile=${1:?usage: run.sh <cli-profile> [job] [node-type]}
+job=${2:-memprobe_trial}
+node_type=${3:-Standard_E2ds_v6}
+cd "$(dirname "$0")"
 
 json() { python3 -c "import sys, json; d = json.load(sys.stdin); $1"; }
 
@@ -27,34 +28,38 @@ host=$(databricks auth env --profile "$profile" | json 'print(d.get("env", d)["D
 state=.databricks/bundle/trial
 if [[ -f $state/.host && $(cat "$state/.host") != "$host" ]]; then rm -rf "$state"; fi
 
-vars=(--var "catalog=$catalog" --var "node_type=$node_type" --var "load_minutes=$minutes")
-echo "workspace $host, catalog $catalog, node $node_type, $minutes min"
+vars=(--var "catalog=$catalog" --var "node_type=$node_type")
+echo "workspace $host, catalog $catalog, node $node_type, job $job"
 databricks bundle deploy --profile "$profile" "${vars[@]}"
 mkdir -p "$state" && echo "$host" > "$state/.host"
-databricks bundle run memprobe_trial --profile "$profile" "${vars[@]}" --no-wait
+databricks bundle run "$job" --profile "$profile" "${vars[@]}" --no-wait
 
-run_id=$(databricks jobs list-runs --profile "$profile" --limit 1 -o json | json 'print((d if isinstance(d, list) else d["runs"])[0]["run_id"])')
-echo "waiting for the driver (run $run_id) ..."
+job_id=$(databricks bundle summary --profile "$profile" "${vars[@]}" -o json | json "print(d['resources']['jobs']['$job']['id'])")
+run_id=$(databricks jobs list-runs --profile "$profile" --job-id "$job_id" --limit 1 -o json | json 'print((d if isinstance(d, list) else d["runs"])[0]["run_id"])')
+echo "waiting for the drivers (run $run_id) ..."
 while true; do
-  read -r task_state cluster < <(databricks jobs get-run "$run_id" --profile "$profile" -o json \
-    | json 't = next(t for t in d["tasks"] if t["task_key"] == "load"); print(t["state"]["life_cycle_state"], t.get("cluster_instance", {}).get("cluster_id", "-"))')
-  if [[ $task_state == RUNNING ]]; then
-    echo "driver up on cluster $cluster; the check task reports PASS/FAIL after about $((minutes + 10)) min."
+  # One line per first task on each cluster: task state, cluster id, task key.
+  states=$(databricks jobs get-run "$run_id" --profile "$profile" -o json \
+    | json 'print("\n".join(" ".join((t["state"]["life_cycle_state"], t.get("cluster_instance", {}).get("cluster_id", "-"), t["task_key"])) for t in d["tasks"] if not t.get("depends_on")))')
+  if ! grep -qv '^RUNNING ' <<< "$states"; then
+    echo "all drivers up:"; awk '{print "  " $3 " on " $2}' <<< "$states"
+    echo "results: the run page in the Jobs UI, or the summary/check task output when the streams end."
     exit 0
   fi
-  if [[ $task_state != PENDING ]]; then
-    echo "run ended early: $task_state"; exit 1
+  if grep -qvE '^(RUNNING|PENDING|QUEUED|BLOCKED) ' <<< "$states"; then
+    echo "run ended early:"; echo "$states"; exit 1
   fi
-  if [[ $cluster != - ]]; then
+  while read -r cluster; do
     # Azure trial and new subscriptions are often barred from VM sizes in busy regions; the error shows up here.
     failure=$(databricks clusters events "$cluster" --profile "$profile" -o json \
       | json 'e = (d if isinstance(d, list) else d.get("events", [])); f = [x for x in e if x["type"] in ("ADD_NODES_FAILED", "TERMINATING")]; print(f[0]["details"].get("reason", {}).get("code", "") if f else "")')
     if [[ -n $failure ]]; then
       databricks jobs cancel-run "$run_id" --profile "$profile" --no-wait > /dev/null
-      echo "cluster could not start: $failure. Try another node type, or a workspace in another region;"
-      echo "'az vm list-skus --location <region>' shows which sizes your subscription may use there."
+      echo "cluster $cluster could not start: $failure. Try another node type, or a workspace in another region;"
+      echo "'az vm list-skus --location <region>' shows which sizes your subscription may use there,"
+      echo "'az vm list-usage --location <region>' how many vCPUs you may run at once."
       exit 1
     fi
-  fi
+  done < <(awk '$2 != "-" {print $2}' <<< "$states")
   sleep 30
 done

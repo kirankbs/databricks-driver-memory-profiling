@@ -1,7 +1,10 @@
-# Trial run: a small stream on a single-node job cluster with memprobe, log delivery and NMT on,
-# then a check task that says which parts of memprobe worked. See examples/trial_run/README.md.
+# memprobe_trial: a small stream with memprobe, log delivery and NMT on, then a check task that says
+# which parts worked (examples/trial_run/README.md). Each case's job is in cases/*/job.yml.
 bundle:
   name: driver-memory-profiling
+
+include:
+  - cases/*/job.yml
 
 variables:
   catalog:
@@ -9,8 +12,14 @@ variables:
   node_type:
     default: Standard_E2ds_v6
   load_minutes:
-    description: How long the stream runs. memprobe's hourly lines need at least 65.
+    description: How long the trial stream runs. memprobe's hourly lines need at least 65.
     default: "70"
+  minutes:
+    description: How long each leak case's stream runs.
+    default: "150"
+  case01_minutes:
+    description: How long case 01's stream runs; paging takes hours to build up.
+    default: "480"
 
 targets:
   trial:

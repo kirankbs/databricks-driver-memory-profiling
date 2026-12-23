@@ -1,0 +1,56 @@
+# Two single-node drivers running the same stream: the entry point blocks on it, or returns.
+resources:
+  jobs:
+    case06:
+      name: case06-await-callback-per-poll
+      job_clusters:
+        - job_cluster_key: block
+          new_cluster: &driver
+            spark_version: "17.3.x-scala2.13"
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            custom_tags:
+              ResourceClass: SingleNode
+            cluster_log_conf:
+              volumes:
+                destination: /Volumes/${var.catalog}/default/cluster_logs
+            init_scripts:
+              - workspace:
+                  destination: ${workspace.file_path}/init_scripts/memprobe.sh
+            spark_conf:
+              spark.databricks.cluster.profile: "singleNode"
+              spark.master: "local[*, 4]"
+            spark_env_vars:
+              MEMPROBE_INTERVAL_SECONDS: "60"
+              MEMPROBE_HISTOGRAM_EVERY_MINUTES: "10"
+              # [$] rather than \$: awk -v would eat the backslash.
+              MEMPROBE_HISTOGRAM_CLASSES: "CompletionLatch|Promise[$]Transformation|Promise[$]ManyCallbacks|AbstractQueuedSynchronizer[$]ExclusiveNode"
+        - job_cluster_key: return
+          new_cluster: *driver
+      tasks:
+        - task_key: block_stream
+          job_cluster_key: block
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/06-await-callback-per-poll/reproduce/stream.py
+            parameters: ["${var.minutes}", "block", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: block_summary
+          depends_on: [{task_key: block_stream}]
+          run_if: ALL_DONE
+          job_cluster_key: block
+          spark_python_task: &summary
+            python_file: ${workspace.file_path}/cases/summarize.py
+            parameters: ["${workspace.file_path}", "--classes", "CompletionLatch", "Promise[$]Transformation",
+                         "AbstractQueuedSynchronizer[$]ExclusiveNode"]
+        - task_key: return_stream
+          job_cluster_key: return
+          # The query never ends on its own here; the timeout is what stops it.
+          timeout_seconds: 9000
+          spark_python_task:
+            python_file: ${workspace.file_path}/cases/06-await-callback-per-poll/reproduce/stream.py
+            parameters: ["${var.minutes}", "return", "/Volumes/${var.catalog}/default/cluster_logs"]
+        - task_key: return_summary
+          depends_on: [{task_key: return_stream}]
+          run_if: ALL_DONE
+          job_cluster_key: return
+          spark_python_task: *summary

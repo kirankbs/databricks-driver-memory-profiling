@@ -4,7 +4,7 @@ Runs a small stream for 70 minutes on a single-node job cluster with memprobe, l
 
 ```bash
 databricks auth login --host https://<your-workspace>.azuredatabricks.net --profile trial
-examples/trial_run/run.sh trial                      # or: run.sh <profile> <node-type> <minutes>
+./run.sh trial                      # or: ./run.sh <profile> memprobe_trial <node-type>
 ```
 
 `run.sh` finds the workspace's catalog, checks that the node type is offered, deploys the bundle (which creates the log volume), starts the run and waits until the driver is up. If Azure won't start the VM, it cancels the run and says why. The default node, `Standard_E2ds_v6` (2 vCPU, 16 GB), has the same memory as the production nodes in the write-up, so the default driver heap comes out at about the same 7.5 GB.

@@ -15,11 +15,23 @@ bundle_snippets/job_cluster.yml  log delivery, the init script, heap size, proce
 tools/gc_floor.py              hourly live-heap floor and full-GC seconds from driver stdout (GC log)
 tools/memprobe_report.py       RSS and swap per process role (driver JVM, chauffeur, Python) from memprobe lines
 sql/                           system-table queries: paging, iowait minutes, how runs ended, node memory
-demos/twenty_scans/            a reused DataFrame that scans its table 11 times, and the read-once fix
+tools/leak_series.py           class counts, direct memory and log-line counts per histogram, for leak runs
+cases/NN-*/                    one problem per folder: README, a reproduction with a broken and a fixed arm,
+                               sample_data/ from our own run, analyze.ipynb with the charts
 sample_data/                   synthetic logs in the real formats, so the tools run without a workspace
 ```
 
-Tested on DBR 17.3 LTS: `examples/trial_run/run.sh` deploys a small stream with all of this switched on and checks each part on the cluster (9 of 9 passing on an Azure trial workspace, Standard_E2ds_v6). `tests/` and `demos/` run locally.
+Tested on DBR 17.3 LTS: `./run.sh <profile>` deploys a small stream with all of this switched on and checks each part on the cluster (9 of 9 passing on an Azure trial workspace, Standard_E2ds_v6). `tests/` and the local cases run with `pytest`.
+
+## Cases
+
+| # | Problem | Reproduces on |
+|---|---|---|
+| [02](cases/02-twenty-scans/) | One DataFrame, twenty scans | local PySpark, Free Edition |
+| [05](cases/05-state-store-coordinator-refs/) | A state-store coordinator ref per partition per batch, never released | single-node job cluster |
+| [07](cases/07-arrow-allocator-per-applyinpandas/) | One Arrow allocator per `applyInPandas` execution, off-heap | single-node job cluster |
+
+Run a case with `./run.sh <profile> case05`. Cases 01 (heap bigger than the container) and 06 (a blocked entry point leaks a callback per poll) have their jobs in place; their write-ups follow when the runs finish.
 
 ## The checks, in order
 
@@ -79,11 +91,11 @@ python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 JAVA_HOME=/path/to/jdk17 .venv/bin/python -m pytest
 ```
 
-`demos/twenty_scans` builds per-window features the way our stream did: read a 15-minute window from a table, split it by event type, and join the parts. The test counts `FileSourceScanExec` nodes in the physical plan that gets written. Reusing the window DataFrame gives 11 scans of the same table; in production the same shape gave 20, and on Delta each one cached its own copy of the table state on the driver. Persisting the window once and unpersisting it after the write gives 0.
+`cases/02-twenty-scans` builds per-window features the way our stream did: read a 15-minute window from a table, split it by event type, and join the parts. The test counts `FileSourceScanExec` nodes in the physical plan that gets written. Reusing the window DataFrame gives 11 scans of the same table; in production the same shape gave 20, and on Delta each one cached its own copy of the table state on the driver. Persisting the window once and unpersisting it after the write gives 0.
 
 ### On Databricks Free Edition
 
-`examples/free_edition_scan_count.py` runs the same scan count on serverless, at no cost. Add the repo as a Git folder (Workspace → Create → Git folder), open the notebook and Run all. On Free Edition it prints:
+`cases/02-twenty-scans/reproduce/free_edition_scan_count.py` runs the same scan count on serverless, at no cost. Add the repo as a Git folder (Workspace → Create → Git folder), open the notebook and Run all. On Free Edition it prints:
 
 ```
 window DataFrame reused across joins: 11 scans of workspace.scan_count_demo.device_events

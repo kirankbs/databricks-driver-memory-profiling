@@ -5,7 +5,7 @@ import sys
 import pytest
 from pyspark.sql import DataFrame, SparkSession
 
-from demos.twenty_scans import features
+import twenty_scans as features
 
 START = datetime.datetime(2026, 1, 1, 10, 0)
 END = START + datetime.timedelta(minutes=15)
