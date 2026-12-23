@@ -29,9 +29,10 @@ Tested on DBR 17.3 LTS: `./run.sh <profile>` deploys a small stream with all of 
 |---|---|---|
 | [02](cases/02-twenty-scans/) | One DataFrame, twenty scans | local PySpark, Free Edition |
 | [05](cases/05-state-store-coordinator-refs/) | A state-store coordinator ref per partition per batch, never released | single-node job cluster |
+| [06](cases/06-await-callback-per-poll/) | A blocked entry point leaks one Scala callback per poll | single-node job cluster |
 | [07](cases/07-arrow-allocator-per-applyinpandas/) | One Arrow allocator per `applyInPandas` execution, off-heap | single-node job cluster |
 
-Run a case with `./run.sh <profile> case05`. Cases 01 (heap bigger than the container) and 06 (a blocked entry point leaks a callback per poll) have their jobs in place; their write-ups follow when the runs finish.
+Run a case with `./run.sh <profile> case05`. Case 01 (heap bigger than the container) has its job in place; the write-up follows when the run finishes.
 
 ## The checks, in order
 
