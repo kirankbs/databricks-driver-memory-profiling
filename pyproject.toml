@@ -1,4 +1,4 @@
 [tool.pytest.ini_options]
 # Case folders aren't packages (cases/02-twenty-scans); each case's modules have names unique across cases.
-pythonpath = [".", "cases/02-twenty-scans/reproduce"]
+pythonpath = [".", "cases/02-twenty-scans/reproduce", "cases/09-collect-socket-kill/reproduce"]
 testpaths = ["tests", "cases"]
